@@ -17,7 +17,17 @@ Upload an identity document → AI extracts data → Fills your tax form automat
 
 ## LLM Options
 
-### Option 1: Ollama (Local & Free) 🆓
+### Option 1: OpenRouter (Cloud)
+
+Use cloud models via OpenRouter:
+
+```python
+llm = LLM(
+    model="openrouter/meta-llama/llama-3.3-70b-instruct:free",
+    api_key=os.environ.get("OPENROUTER_API_KEY")
+)
+```
+### Option 2: Ollama (Local & Free) 🆓
 
 If you have a **GPU with 8GB+ VRAM** (e.g., RTX 3070, 4070, etc.), run LLMs locally:
 
@@ -40,18 +50,7 @@ llm = LLM(
 - ✅ No API key needed
 - ✅ Your data stays local
 
-### Option 2: OpenRouter (Cloud)
-
-Use cloud models via OpenRouter:
-
-```python
-llm = LLM(
-    model="openrouter/meta-llama/llama-3.3-70b-instruct:free",
-    api_key=os.environ.get("OPENROUTER_API_KEY")
-)
-```
-
-**Free models available:**
+**Free models available at OpenRouter, but have some limitations(rate limit, context length):**
 - `openrouter/meta-llama/llama-3.3-70b-instruct:free`
 - `openrouter/google/gemini-2.5-pro-exp-03-25:free`
 - `openrouter/deepseek/deepseek-chat-v3-0324:free`
