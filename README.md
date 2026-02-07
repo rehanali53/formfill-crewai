@@ -2,6 +2,8 @@
 
 AI-powered tax form filling using multi-agent orchestration.
 
+![Demo](demo.gif)
+
 ## What It Does
 
 Upload an identity document → AI extracts data → Fills your tax form automatically!

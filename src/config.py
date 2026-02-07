@@ -5,9 +5,9 @@ LLM CONFIGURATION
 This file configures the Large Language Model (LLM) for our agents.
 
 WHAT'S HAPPENING HERE:
-1. We import the LLM class from CrewAI
-2. We load API keys from environment variables (for security)
-3. We create an LLM instance that connects to MiniMax M2.1 via OpenRouter
+1. Import the LLM class from CrewAI
+2. Load API keys from environment variables (for security)
+3. Create an LLM instance that connects to MiniMax M2.1 via OpenRouter
 
 WHY OPENROUTER?
 - OpenRouter is a unified API that gives access to many LLMs
@@ -28,7 +28,8 @@ load_dotenv()
 # - model: "openrouter/minimax/minimax-m2.1" tells CrewAI which model to use
 # - api_key: Retrieved from environment variable for security
 llm = LLM(
-    model="openrouter/minimax/minimax-m2.1",
+    #model="openrouter/minimax/minimax-m2.1",
+    model="openrouter/google/gemma-3-27b-it:free",
     api_key=os.environ.get("OPENROUTER_API_KEY")
 )
 
