@@ -1,26 +1,3 @@
-"""
-=============================================================================
-STREAMLIT WEB UI - FORM AUTOMATION AGENT
-=============================================================================
-This file creates a beautiful web interface for the form filling system.
-
-WHAT IS STREAMLIT?
-- Streamlit is a Python library for building web apps
-- Write Python, get a web app! No HTML/CSS/JS needed
-- Perfect for ML/AI demos and dashboards
-
-HOW TO RUN:
-    streamlit run app.py
-
-FEATURES:
-- Select form type from dropdown
-- Upload source document (PDF)
-- Upload blank form (PDF) 
-- Click "Run Agent" to process
-- View and download the filled form
-=============================================================================
-"""
-
 import os
 import yaml
 import tempfile
@@ -31,10 +8,6 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
-
-# =============================================================================
-# PAGE CONFIGURATION
-# =============================================================================
 # Set up the page title, icon, and layout
 
 st.set_page_config(
@@ -43,10 +16,6 @@ st.set_page_config(
     layout="wide"
 )
 
-
-# =============================================================================
-# CUSTOM STYLING
-# =============================================================================
 # Add some custom CSS to make it look nice
 
 st.markdown("""
@@ -86,10 +55,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# =============================================================================
-# HELPER FUNCTIONS
-# =============================================================================
-
 def load_schemas() -> dict:
     """
     Load all available form schemas from the schemas/ folder.
@@ -123,16 +88,11 @@ def save_uploaded_file(uploaded_file, destination: str) -> str:
     return file_path
 
 
-# =============================================================================
-# MAIN UI
-# =============================================================================
 
 def main():
     """Main function that creates the Streamlit UI."""
     
-    # -------------------------------------------------------------------------
-    # HEADER
-    # -------------------------------------------------------------------------
+   
     col1, col2 = st.columns([3, 1])
     
     with col1:
@@ -142,9 +102,7 @@ def main():
             unsafe_allow_html=True
         )
     
-    # -------------------------------------------------------------------------
-    # SIDEBAR - File Uploads and Settings
-    # -------------------------------------------------------------------------
+    
     with st.sidebar:
         st.header("⚙️ Form Schema")
         
@@ -202,10 +160,7 @@ def main():
             help="Upload the blank form to fill"
         )
     
-    # -------------------------------------------------------------------------
-    # MAIN CONTENT AREA
-    # -------------------------------------------------------------------------
-    
+
     # Check if API keys are configured
     openrouter_key = os.environ.get("OPENROUTER_API_KEY", "")
     datalab_key = os.environ.get("DATALAB_API_KEY", "")
@@ -223,9 +178,6 @@ def main():
         Upload your source document and blank form in sidebar, then click **Run Agent** to start.
         """)
     
-    # -------------------------------------------------------------------------
-    # RUN BUTTON
-    # -------------------------------------------------------------------------
     
     if st.button("🚀 Run Agent", type="primary", disabled=(source_doc is None or blank_form is None)):
         if source_doc and blank_form:
@@ -273,9 +225,7 @@ def main():
                     st.error(f"❌ An error occurred: {str(e)}")
                     st.exception(e)
     
-    # -------------------------------------------------------------------------
-    # FOOTER
-    # -------------------------------------------------------------------------
+    
     st.markdown("---")
     st.markdown("""
     <div style="text-align: center; color: #888; font-size: 0.8rem;">

@@ -72,26 +72,15 @@ class FormFillingFlow(Flow[FormFillingFlowState]):
     
     @start()
     def initialize(self):
-        """
-        Step 1: Initialize the workflow.
-        This is the entry point - sets up the state.
-        """
-        print("🚀 Starting Form Filling Flow...")
+
+        print("Starting Form Filling Flow...")
         print(f"   Document: {self.state.document_file}")
         print(f"   Form: {self.state.blank_form_path}")
         self.state.status = "initialized"
     
     @listen(initialize)
     def extract_document_data(self, prev):
-        """
-        Step 2: Extract text from the source document.
-        
-        WHAT HAPPENS:
-        1. Create the scanner agent and task
-        2. Run the crew (just one agent here)
-        3. Store extracted text in state
-        """
-        print("📄 Extracting document data...")
+        print("Extracting document data...")
         
         # Create agent and task
         scanner_agent = create_scanner_agent()
@@ -109,19 +98,11 @@ class FormFillingFlow(Flow[FormFillingFlowState]):
         # Store in state for next step
         self.state.doc_data = str(result)
         self.state.status = "data_extracted"
-        print("✅ Document data extracted!")
+        print("Document data extracted!")
     
     @listen(extract_document_data)
     def transform_to_form_data(self, prev):
-        """
-        Step 3: Transform raw text to structured form data.
-        
-        WHAT HAPPENS:
-        1. Get form name and field instructions from schema
-        2. Create transformer agent with this context
-        3. Run the task to get structured JSON data
-        """
-        print("🔄 Transforming data to form format...")
+        print("Transforming data to form format...")
         
         # Get schema info
         form_name = self.state.form_schema.get("form_name", "Tax Form")
@@ -143,19 +124,11 @@ class FormFillingFlow(Flow[FormFillingFlowState]):
         # Store structured data
         self.state.tax_data = result.pydantic if hasattr(result, 'pydantic') else {"raw": str(result)}
         self.state.status = "tax_ready"
-        print("✅ Data transformed!")
+        print("Data transformed!")
     
     @listen(transform_to_form_data)
     def fill_form(self, prev):
-        """
-        Step 4: Fill the PDF form with structured data.
-        
-        WHAT HAPPENS:
-        1. Create filler agent with FormFillTool
-        2. Pass the structured data and form path
-        3. Agent uses Datalab to fill the form
-        """
-        print("📝 Filling the form...")
+        print("Filling the form...")
         
         form_name = self.state.form_schema.get("form_name", "Tax Form")
         
@@ -175,14 +148,11 @@ class FormFillingFlow(Flow[FormFillingFlowState]):
         # Update state
         self.state.out = self.state.output_path
         self.state.status = "done"
-        print(f"✅ Form filled! Saved to: {self.state.output_path}")
+        print(f"Form filled! Saved to: {self.state.output_path}")
     
     @listen(fill_form)
     def finalize(self, prev):
-        """
-        Step 5: Finalize and return the result.
-        """
-        print("🎉 Flow completed successfully!")
+        print("Flow completed successfully!")
         return {
             "success": True,
             "status": self.state.status,

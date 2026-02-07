@@ -25,11 +25,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-
-# =============================================================================
-# TOOL 1: DOCUMENT SCANNER
-# =============================================================================
-
+# Tool 1: Document Scanner
 class DocumentScanInput(BaseModel):
     """
     Input schema for DocumentScanTool.
@@ -79,10 +75,7 @@ class DocumentScanTool(BaseTool):
         return result.markdown
 
 
-# =============================================================================
-# TOOL 2: FORM FILLER
-# =============================================================================
-
+# Tool 2: Form Filler
 class FormFillInput(BaseModel):
     """
     Input schema for FormFillTool.

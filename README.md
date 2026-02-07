@@ -13,6 +13,37 @@ Upload an identity document → AI extracts data → Fills your tax form automat
 - **MiniMax M2.1** - LLM (via OpenRouter)
 - **Streamlit** - Web interface
 
+## Free Alternatives
+
+| Component | Paid Option | Free Alternative |
+|-----------|-------------|------------------|
+| LLM | MiniMax M2.1 | OpenRouter free models (see below) |
+| OCR | Datalab API | [Surya](https://github.com/datalab-to/surya) (open source) |
+| Form Fill | Datalab API | PyPDF2 (basic) |
+
+### Free LLM Models (OpenRouter)
+
+Change model in `src/config.py`:
+
+```python
+# Free options:
+model="openrouter/meta-llama/llama-3.3-70b-instruct:free"
+model="openrouter/google/gemini-2.5-pro-exp-03-25:free"
+model="openrouter/deepseek/deepseek-chat-v3-0324:free"
+model="openrouter/qwen/qwen3-4b:free"
+```
+
+### Surya (Free OCR)
+
+```bash
+pip install surya-ocr
+```
+
+Surya is open source and does:
+- OCR in 90+ languages
+- Layout analysis
+- Table recognition
+
 ## Setup
 
 ### 1. Install
@@ -21,7 +52,7 @@ Upload an identity document → AI extracts data → Fills your tax form automat
 pip install -r requirements.txt
 ```
 
-### 2. Get API Keys (Free!)
+### 2. Get API Keys
 
 | Service | Link | 
 |---------|------|
