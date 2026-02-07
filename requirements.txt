@@ -1,0 +1,45 @@
+# =============================================================================
+# FORMFILL CREWAI - DEPENDENCIES
+# =============================================================================
+# This file lists all Python packages needed for our AI form-filling system.
+# Run: pip install -r requirements.txt
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# CORE: CrewAI Framework
+# -----------------------------------------------------------------------------
+# CrewAI is our multi-agent orchestration framework.
+# It allows us to create specialized AI agents that work together.
+crewai[tools]>=0.95.0
+
+# -----------------------------------------------------------------------------
+# LLM: Language Model Integration
+# -----------------------------------------------------------------------------
+# CrewAI uses litellm under the hood to connect to various LLM providers.
+# We're using OpenRouter to access MiniMax M2.1 model.
+litellm>=1.0.0
+
+# -----------------------------------------------------------------------------
+# DOCUMENT PROCESSING: Datalab SDK
+# -----------------------------------------------------------------------------
+# Datalab provides AI-powered OCR and form filling capabilities.
+# - Document conversion: Extracts text from PDFs/images
+# - Form filling: Intelligently fills PDF forms
+datalab-sdk>=0.1.0
+
+# -----------------------------------------------------------------------------
+# WEB UI: Streamlit
+# -----------------------------------------------------------------------------
+# Streamlit makes it easy to create web interfaces for ML apps.
+# We'll use it to build our form-filling dashboard.
+streamlit>=1.40.0
+
+# -----------------------------------------------------------------------------
+# UTILITIES
+# -----------------------------------------------------------------------------
+# python-dotenv: Loads environment variables from .env file
+# pydantic: Data validation (used by CrewAI tools)
+# PyYAML: For reading form schema YAML files
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+PyYAML>=6.0.0
