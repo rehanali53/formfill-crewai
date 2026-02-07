@@ -121,8 +121,50 @@ class FormFillingFlow(Flow[FormFillingFlowState]):
         crew = Crew(agents=[transformer_agent], tasks=[transform_task])
         result = crew.kickoff()
         
-        # Store structured data
-        self.state.tax_data = result.pydantic if hasattr(result, 'pydantic') else {"raw": str(result)}
+        # Parse the result - try to extract JSON from the LLM output
+        result_str = str(result)
+        
+        # Try to parse JSON from result
+        import json
+        import re
+        
+        parsed_data = None
+        
+        # Method 1: Look for JSON in markdown code block
+        code_block_match = re.search(r'```(?:json)?\s*(\{.*?\})\s*```', result_str, re.DOTALL)
+        if code_block_match:
+            try:
+                parsed_data = json.loads(code_block_match.group(1))
+            except json.JSONDecodeError:
+                pass
+        
+        # Method 2: Find the largest JSON object (likely the complete one)
+        if not parsed_data:
+            # Find all potential JSON starts
+            json_start = result_str.find('{')
+            if json_start != -1:
+                # Find matching closing brace
+                depth = 0
+                json_end = json_start
+                for i, char in enumerate(result_str[json_start:], json_start):
+                    if char == '{':
+                        depth += 1
+                    elif char == '}':
+                        depth -= 1
+                        if depth == 0:
+                            json_end = i + 1
+                            break
+                
+                try:
+                    json_str = result_str[json_start:json_end]
+                    parsed_data = json.loads(json_str)
+                except json.JSONDecodeError:
+                    pass
+        
+        if parsed_data:
+            self.state.tax_data = parsed_data
+        else:
+            self.state.tax_data = {"raw": result_str}
         self.state.status = "tax_ready"
         print("Data transformed!")
     

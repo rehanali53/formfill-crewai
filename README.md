@@ -11,29 +11,58 @@ Upload an identity document → AI extracts data → Fills your tax form automat
 ## Tech Stack
 
 - **CrewAI** - Multi-agent framework
-- **Datalab** - OCR & form filling
-- **MiniMax M2.1** - LLM (via OpenRouter)
+- **Datalab** - OCR & form filling API
+- **Ollama/OpenRouter** - LLM (local or cloud)
 - **Streamlit** - Web interface
+
+## LLM Options
+
+### Option 1: Ollama (Local & Free) 🆓
+
+If you have a **GPU with 8GB+ VRAM** (e.g., RTX 3070, 4070, etc.), run LLMs locally:
+
+```bash
+# Install Ollama from https://ollama.com
+ollama pull llama3.1:8b
+```
+
+Then in `src/config.py`:
+```python
+llm = LLM(
+    model="ollama/llama3.1:8b",
+    base_url="http://localhost:11434"
+)
+```
+
+**Benefits:**
+- ✅ 100% free
+- ✅ Works offline
+- ✅ No API key needed
+- ✅ Your data stays local
+
+### Option 2: OpenRouter (Cloud)
+
+Use cloud models via OpenRouter:
+
+```python
+llm = LLM(
+    model="openrouter/meta-llama/llama-3.3-70b-instruct:free",
+    api_key=os.environ.get("OPENROUTER_API_KEY")
+)
+```
+
+**Free models available:**
+- `openrouter/meta-llama/llama-3.3-70b-instruct:free`
+- `openrouter/google/gemini-2.5-pro-exp-03-25:free`
+- `openrouter/deepseek/deepseek-chat-v3-0324:free`
 
 ## Free Alternatives
 
 | Component | Paid Option | Free Alternative |
 |-----------|-------------|------------------|
-| LLM | MiniMax M2.1 | OpenRouter free models (see below) |
+| LLM | OpenRouter paid | Ollama (local) or OpenRouter free models |
 | OCR | Datalab API | [Surya](https://github.com/datalab-to/surya) (open source) |
 | Form Fill | Datalab API | PyPDF2 (basic) |
-
-### Free LLM Models (OpenRouter)
-
-Change model in `src/config.py`:
-
-```python
-# Free options:
-model="openrouter/meta-llama/llama-3.3-70b-instruct:free"
-model="openrouter/google/gemini-2.5-pro-exp-03-25:free"
-model="openrouter/deepseek/deepseek-chat-v3-0324:free"
-model="openrouter/qwen/qwen3-4b:free"
-```
 
 ### Surya (Free OCR)
 
@@ -58,7 +87,7 @@ pip install -r requirements.txt
 
 | Service | Link | 
 |---------|------|
-| OpenRouter | [openrouter.ai](https://openrouter.ai) |
+| OpenRouter (optional) | [openrouter.ai](https://openrouter.ai) |
 | Datalab | [datalab.to](https://www.datalab.to) |
 
 ### 3. Configure

@@ -25,12 +25,14 @@ from crewai.llm import LLM
 load_dotenv()
 
 # Create the LLM instance
-# - model: "openrouter/minimax/minimax-m2.1" tells CrewAI which model to use
-# - api_key: Retrieved from environment variable for security
+# Using Ollama for local LLM (no API key needed!)
+# First run: ollama pull llama3.2
 llm = LLM(
-    #model="openrouter/minimax/minimax-m2.1",
-    model="openrouter/google/gemma-3-27b-it:free",
+    model="openrouter/minimax/minimax-m2.1",
+    model="openrouter/meta-llama/llama-3.2-3b-instruct:free",
     api_key=os.environ.get("OPENROUTER_API_KEY")
+    #model="ollama/llama3.1:8b",
+    #base_url="http://localhost:11434"
 )
 
 # You can also use other models by changing the model string:

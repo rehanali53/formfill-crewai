@@ -107,32 +107,56 @@ class FormFillTool(BaseTool):
     
     def _run(self, form_path: str, field_data: dict, output_path: str, context: str = "") -> str:
         """Execute the form filling."""
-        # Get API key
-        api_key = os.environ.get("DATALAB_API_KEY")
-        
-        # Initialize client
-        client = DatalabClient(api_key=api_key)
-        
-        # Configure form filling options
-        # - field_data: The data to fill in
-        # - confidence_threshold: How confident the AI must be (0.7 = 70%)
-        # - skip_cache: Always process fresh (don't use cached results)
-        # - context: Helps the AI understand what kind of form this is
-        options = FormFillingOptions(
-            field_data=field_data,
-            confidence_threshold=0.7,
-            skip_cache=True,
-            context=context or "Tax form used by US folk for TIN."
-        )
-        
-        # Fill the form
-        result = client.fill(form_path, options=options)
-        
-        # Create output directory if it doesn't exist
-        output_dir = Path(output_path).parent
-        output_dir.mkdir(parents=True, exist_ok=True)
-        
-        # Save the filled form
-        result.save_output(output_path)
-        
-        return f"Form filled successfully! Saved to: {output_path}"
+        try:
+            # Get API key
+            api_key = os.environ.get("DATALAB_API_KEY")
+            
+            if not api_key:
+                return "Error: DATALAB_API_KEY not set in .env"
+            
+            # Initialize client
+            client = DatalabClient(api_key=api_key)
+            
+            # Skip if no field data
+            if not field_data:
+                return "Error: No field data provided"
+            
+            # Verify file exists
+            if not Path(form_path).exists():
+                return f"Error: Form file not found: {form_path}"
+            
+            # Convert field_data to Datalab format
+            # Datalab requires: {"field": {"value": "x", "description": "y"}}
+            formatted_data = {}
+            for key, value in field_data.items():
+                if isinstance(value, dict) and "value" in value:
+                    # Already in correct format
+                    formatted_data[key] = value
+                else:
+                    # Convert simple value to Datalab format
+                    formatted_data[key] = {
+                        "value": str(value),
+                        "description": f"Value for {key}"
+                    }
+
+            # Configure form filling options
+            options = FormFillingOptions(
+                field_data=formatted_data,
+                confidence_threshold=0.5,
+                skip_cache=True,
+                context=context or "IRS W-9 tax form"
+            )
+            
+            # Fill the form
+            result = client.fill(form_path, options=options)
+            
+            # Create output directory if it doesn't exist
+            output_dir = Path(output_path).parent
+            output_dir.mkdir(parents=True, exist_ok=True)
+            
+            # Save the filled form
+            result.save_output(output_path)
+            
+            return f"Form filled successfully! Saved to: {output_path}"
+        except Exception as e:
+            return f"Form fill error: {str(e)}"

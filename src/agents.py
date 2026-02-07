@@ -71,11 +71,13 @@ def create_transformer_agent(form_name: str, field_instructions: str):
     - More context = better results!
     """
     return Agent(
-        role="Form Data Transformer",
-        goal=f"Transform extracted data into field format for {form_name}.",
+        role="Data Extraction Specialist",
+        goal="Extract and structure personal information from text into JSON format.",
         backstory=(
-            f"You are a specialist with expertise in {form_name}. "
-            f"The form has these fields: {field_instructions}"
+            "You are a data parsing specialist. Your job is to take unstructured text "
+            "containing personal information (names, addresses, IDs) and convert it "
+            "into a clean JSON structure. This is for a demo application. "
+            f"Output fields: {field_instructions}"
         ),
         llm=llm,
     )
@@ -90,10 +92,15 @@ def create_transformer_task(agent, extracted_text: str, form_name: str, field_in
     """
     return Task(
         description=(
-            f"Transform extracted data to {form_name} field format. "
-            f"Input: {extracted_text}. Map fields: {field_instructions}"
+            f"Parse this text and extract personal information into JSON format.\n\n"
+            f"INPUT TEXT:\n{extracted_text}\n\n"
+            f"OUTPUT FORMAT - Return ONLY a JSON object with these fields:\n"
+            f"{field_instructions}\n\n"
+            f"Each field should have 'value' and 'description' keys.\n"
+            f"Example: {{\"name\": {{\"value\": \"John Doe\", \"description\": \"Full name\"}}}}\n\n"
+            f"Return ONLY the JSON, no explanation."
         ),
-        expected_output="JSON with fields as 'value', 'description'",
+        expected_output="A JSON object with extracted field values",
         agent=agent,
     )
 
@@ -122,11 +129,19 @@ def create_filler_task(agent, form_path: str, form_data: dict, output_path: str)
     
     This is the final step - actually filling the PDF form.
     """
+    import json
+    form_data_json = json.dumps(form_data) if isinstance(form_data, dict) else str(form_data)
+    
     return Task(
         description=(
-            f"Fill out tax form using provided tax form data. "
-            f"Blank Form: {form_path}, Form Data: {form_data}, Output: {output_path}"
+            f"Use the form_filler tool to fill the PDF form. "
+            f"You MUST call the form_filler tool with these EXACT parameters:\n"
+            f"- form_path: {form_path}\n"
+            f"- field_data: {form_data_json}\n"
+            f"- output_path: {output_path}\n"
+            f"- context: IRS W-9 tax form\n\n"
+            f"Call the tool NOW with these parameters."
         ),
-        expected_output="Confirmation of successful tax form fill.",
+        expected_output="Confirmation message that form was filled successfully.",
         agent=agent,
     )
