@@ -1,0 +1,92 @@
+# =============================================================================
+# W-9 TAX FORM SCHEMA
+# =============================================================================
+# This file defines the fields we need to extract from documents
+# and map to the W-9 tax form.
+#
+# WHAT IS A SCHEMA?
+# - A schema defines the structure of data we expect
+# - It tells our agents what fields to look for
+# - Each field has a name, type, and description
+#
+# HOW IT'S USED:
+# 1. Transformer agent reads this schema
+# 2. It looks for these fields in the extracted document text
+# 3. It outputs structured data matching this format
+# 4. Filler agent uses this data to fill the PDF form
+# =============================================================================
+
+form_name: "W-9 Request for Taxpayer Identification Number"
+form_description: "IRS Form W-9 - Request for Taxpayer Identification Number and Certification"
+
+# -----------------------------------------------------------------------------
+# FIELDS TO EXTRACT
+# -----------------------------------------------------------------------------
+# Each field has:
+# - name: Internal identifier
+# - description: What the field is (helps AI understand context)
+# - type: Data type (string, date, etc.)
+# - required: Whether this field is mandatory
+# -----------------------------------------------------------------------------
+
+fields:
+  - name: name
+    description: "Name of entity/individual (Line 1)"
+    type: string
+    required: true
+    
+  - name: business_name
+    description: "Business name/disregarded entity name, if different (Line 2)"
+    type: string
+    required: false
+    
+  - name: tax_classification
+    description: "Federal tax classification (Individual, Corporation, Partnership, etc.)"
+    type: string
+    required: true
+    
+  - name: address
+    description: "Address (number, street, and apt. or suite no.) (Line 5)"
+    type: string
+    required: true
+    
+  - name: city_state_zip
+    description: "City, state, and ZIP code (Line 6)"
+    type: string
+    required: true
+    
+  - name: ssn_1
+    description: "Social security number first 3 digits (Part I - box 1)"
+    type: string
+    required: false
+    
+  - name: ssn_2
+    description: "Social security number middle 2 digits (Part I - box 2)"
+    type: string
+    required: false
+    
+  - name: ssn_3
+    description: "Social security number last 4 digits (Part I - box 3)"
+    type: string
+    required: false
+    
+  - name: ein
+    description: "Employer Identification Number (EIN) if applicable"
+    type: string
+    required: false
+
+# -----------------------------------------------------------------------------
+# FIELD INSTRUCTIONS FOR AI
+# -----------------------------------------------------------------------------
+# This is a natural language summary that gets passed to the transformer agent
+# It helps the AI understand what to look for in the source document
+# -----------------------------------------------------------------------------
+
+field_instructions: |
+  Extract the following information from the identity document:
+  1. Full legal name (as it appears on tax documents)
+  2. Business name if different from personal name
+  3. Street address including apartment/suite number
+  4. City, State, and ZIP code
+  5. Social Security Number (SSN) - split into 3 parts: first 3 digits, middle 2 digits, last 4 digits
+  6. Employer Identification Number (EIN) if this is a business
